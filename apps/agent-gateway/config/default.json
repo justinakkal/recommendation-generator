@@ -1,0 +1,13 @@
+{
+  "api": {
+    "port": 3401
+  },
+  "extract": {
+    "mode": "auto"
+  },
+  "aws": {
+    "region": "",
+    "bedrockEnabled": true,
+    "modelId": "us.amazon.nova-lite-v1:0"
+  }
+}

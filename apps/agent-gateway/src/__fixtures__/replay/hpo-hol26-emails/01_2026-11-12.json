@@ -1,0 +1,47 @@
+{
+  "match": {
+    "messageIds": [
+      "01_2026-11-12",
+      "hpo-hol26-email-01"
+    ],
+    "subject": "Holiday 26 - moving budget into CTV",
+    "sentAt": "2026-11-12",
+    "subjectSentAtHash": "2af920c8cf89ecd3"
+  },
+  "candidate": {
+    "intentType": "reallocation",
+    "amounts": [
+      {
+        "value": 20000,
+        "currency": "USD",
+        "rawText": "$20,000",
+        "role": "source"
+      },
+      {
+        "value": 20000,
+        "currency": "USD",
+        "rawText": "$20,000",
+        "role": "target"
+      }
+    ],
+    "channels": [
+      "Audio",
+      "CTV"
+    ],
+    "evidenceSpans": [
+      {
+        "text": "move $20,000 out of Audio and into CTV",
+        "start": 116,
+        "end": 205
+      },
+      {
+        "text": "Audio has been fine but it's not where we need to be for the holiday push.",
+        "start": 210,
+        "end": 405
+      }
+    ],
+    "confidence": 0.95,
+    "summary": "Moving $20,000 from Audio to CTV due to strong CTV brand lift results."
+  },
+  "availabilityStatements": []
+}

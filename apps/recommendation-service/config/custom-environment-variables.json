@@ -1,0 +1,17 @@
+{
+  "api": {
+    "port": "PORT"
+  },
+  "paths": {
+    "seedDir": "SEED_DIR",
+    "runStoreDir": "RUN_STORE_DIR",
+    "manifestsDir": "MANIFESTS_DIR"
+  },
+  "agentGatewayUrl": "AGENT_GATEWAY_URL",
+  "seed": {
+    "skipOnStartup": "SKIP_SEED_ON_STARTUP"
+  },
+  "auth": {
+    "defaultAmEmail": "DEFAULT_AM_EMAIL"
+  }
+}

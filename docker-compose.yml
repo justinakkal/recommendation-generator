@@ -1,0 +1,85 @@
+services:
+  agent-gateway:
+    build:
+      context: .
+      dockerfile: apps/agent-gateway/Dockerfile
+    ports:
+      - "3401:3401"
+    environment:
+      PORT: "3401"
+      AGENT_EXTRACT_MODE: ${AGENT_EXTRACT_MODE:-auto}
+    env_file:
+      - path: .env
+        required: false
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-qO-",
+          "http://127.0.0.1:3401/health",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    networks:
+      - rg
+
+  recommendation-service:
+    build:
+      context: .
+      dockerfile: apps/recommendation-service/Dockerfile
+    ports:
+      - "3600:3600"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "3600"
+      SEED_DIR: /data/seed
+      RUN_STORE_DIR: /data/runs
+      MANIFESTS_DIR: /app/manifests
+      AGENT_GATEWAY_URL: http://agent-gateway:3401
+    volumes:
+      - ./data/seed:/data/seed:ro
+      - run_store:/data/runs
+      - ./manifests:/app/manifests:ro
+    depends_on:
+      agent-gateway:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-qO-",
+          "http://127.0.0.1:3600/health",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - rg
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_URL: http://localhost:3600
+    ports:
+      - "5173:5173"
+    depends_on:
+      recommendation-service:
+        condition: service_healthy
+    networks:
+      - rg
+
+volumes:
+  run_store:
+
+networks:
+  rg:
+    driver: bridge

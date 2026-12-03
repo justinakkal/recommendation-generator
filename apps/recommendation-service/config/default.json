@@ -1,0 +1,17 @@
+{
+  "api": {
+    "port": 3600
+  },
+  "paths": {
+    "seedDir": "data/seed",
+    "runStoreDir": "data/runs",
+    "manifestsDir": "manifests"
+  },
+  "agentGatewayUrl": "http://127.0.0.1:3401",
+  "seed": {
+    "skipOnStartup": false
+  },
+  "auth": {
+    "defaultAmEmail": "sam.okafor@miqdigital.com"
+  }
+}

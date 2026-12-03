@@ -1,0 +1,34 @@
+{
+  "match": {
+    "messageIds": [
+      "03_2026-11-20",
+      "hpo-hol26-email-03"
+    ],
+    "subject": "Quick one on CTV timing",
+    "sentAt": "2026-11-20",
+    "subjectSentAtHash": "803344fa174b2eea"
+  },
+  "candidate": {
+    "intentType": "amendment",
+    "amounts": [],
+    "channels": [
+      "CTV"
+    ],
+    "evidenceSpans": [
+      {
+        "text": "Can we extend the CTV line through January 3? Same budget, just stretch it out a bit."
+      }
+    ],
+    "confidence": 0.9,
+    "summary": "Extending the CTV campaign duration without changing the budget."
+  },
+  "availabilityStatements": [
+    {
+      "contact": "Dana Whitfield",
+      "statement": "Out next week but checking email occasionally.",
+      "evidenceSpan": {
+        "text": "No rush on the rest, I'm out next week but checking email occasionally."
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "match": {
+    "messageIds": [
+      "02_2026-11-18",
+      "hpo-hol26-email-02"
+    ],
+    "subject": "RE: H&P weekly - retargeting",
+    "sentAt": "2026-11-18",
+    "subjectSentAtHash": "128c5a34452f2492"
+  },
+  "candidate": {
+    "intentType": "reallocation",
+    "amounts": [
+      {
+        "value": 15000,
+        "currency": "USD",
+        "rawText": "$15K",
+        "role": "source"
+      },
+      {
+        "value": 15000,
+        "currency": "USD",
+        "rawText": "$15K",
+        "role": "target"
+      }
+    ],
+    "channels": [
+      "display prospecting",
+      "retargeting"
+    ],
+    "evidenceSpans": [
+      {
+        "text": "Can you add $15K to retargeting and pull it from display prospecting?"
+      }
+    ],
+    "confidence": 0.95,
+    "summary": "Reallocate $15K from display prospecting to retargeting."
+  },
+  "availabilityStatements": []
+}

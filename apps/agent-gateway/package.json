@@ -1,0 +1,30 @@
+{
+  "name": "@recommendation-generator/agent-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && cp -r src/__fixtures__ dist/__fixtures__",
+    "dev": "DOTENV_CONFIG_PATH=../../.env NODE_CONFIG_DIR=./config tsx watch -r dotenv/config src/index.ts",
+    "start": "DOTENV_CONFIG_PATH=../../.env NODE_CONFIG_DIR=./config node -r dotenv/config dist/index.js",
+    "fixtures:refresh": "node scripts/refresh-replay-fixtures.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.758.0",
+    "config": "4.4.0",
+    "dotenv": "^17.2.3",
+    "@hono/node-server": "^1.13.7",
+    "@recommendation-generator/contracts": "*",
+    "hono": "^4.6.12",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

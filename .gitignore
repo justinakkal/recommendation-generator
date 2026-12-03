@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+.idea/
+.vscode/
+
+# Local run store (Docker uses named volume)
+data/runs/
+.run-store/
+
+# LLM replay artifacts (optional; do not commit client payloads)
+reports/.cache/*.tsbuildinfo

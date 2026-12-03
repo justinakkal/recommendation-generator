@@ -1,0 +1,30 @@
+{
+  "name": "recommendation-generator",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Multi-campaign pacing reconciliation and recommendation stack",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "docker compose up --build -d && wait-on http://127.0.0.1:3600/health http://127.0.0.1:3401/health http://127.0.0.1:5173 -t 120000 && open http://localhost:5173",
+    "dev": "docker compose up --build",
+    "stop": "docker compose down",
+    "dev:local": "npm run seed && concurrently -k -n svc,agw,web -c green,magenta,blue \"npm run dev -w @recommendation-generator/recommendation-service\" \"npm run dev -w @recommendation-generator/agent-gateway\" \"wait-on -t 120000 http://127.0.0.1:3600/health http://127.0.0.1:3401/health && npm run dev -w @recommendation-generator/web\"",
+    "seed": "npm run seed -w @recommendation-generator/recommendation-service",
+    "demo:reset": "docker compose down -v && node scripts/demo-reset.mjs",
+    "build": "npm run build -w @recommendation-generator/contracts && npm run build -w @recommendation-generator/agent-gateway && npm run build -w @recommendation-generator/recommendation-service && npm run build -w @recommendation-generator/web",
+    "test": "npm run test -w @recommendation-generator/recommendation-service && npm run test -w @recommendation-generator/agent-gateway && npm run test -w @recommendation-generator/web",
+    "test:all": "npm test && npm run verify",
+    "verify": "npm run verify -w @recommendation-generator/recommendation-service",
+    "dev:service": "npm run dev -w @recommendation-generator/recommendation-service"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wait-on": "^8.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

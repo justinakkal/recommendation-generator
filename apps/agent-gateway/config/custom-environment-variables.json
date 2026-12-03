@@ -1,0 +1,13 @@
+{
+  "api": {
+    "port": "PORT"
+  },
+  "extract": {
+    "mode": "AGENT_EXTRACT_MODE"
+  },
+  "aws": {
+    "region": "AWS_REGION",
+    "bedrockEnabled": "AGENT_BEDROCK_ENABLED",
+    "modelId": "AGENT_BEDROCK_MODEL_ID"
+  }
+}

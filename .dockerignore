@@ -1,0 +1,15 @@
+node_modules
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+.git
+.gitignore
+.env
+.env.*
+*.md
+!README.md
+.DS_Store
+coverage
+.run-store
+data/runs
+reports

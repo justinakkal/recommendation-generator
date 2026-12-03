@@ -1,0 +1,11 @@
+{
+  "campaignCode": "HPO-HOL26",
+  "asOfDate": "2026-11-22",
+  "inputs": {
+    "tradeDeskCsv": "ttd_pacing_export_2026-11-22.csv",
+    "metaCsv": "meta_ads_export_2026-11-21.csv",
+    "audioCsv": "soundwave_audio_weekly_report.csv",
+    "emailGlob": "emails/*.txt"
+  },
+  "warehouseDb": "campaign_reference.db"
+}
