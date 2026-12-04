@@ -9,7 +9,7 @@ import {
   type RunFlag,
   type StoredWeeklyRun,
 } from "@recommendation-generator/contracts";
-import { logError, logInfo } from "../log.js";
+import { logError, logInfo } from "@recommendation-generator/logging";
 
 export type { RunFlag, StoredWeeklyRun };
 

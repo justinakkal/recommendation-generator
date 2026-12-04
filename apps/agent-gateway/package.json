@@ -18,6 +18,7 @@
     "dotenv": "^17.2.3",
     "@hono/node-server": "^1.13.7",
     "@recommendation-generator/contracts": "*",
+    "@recommendation-generator/logging": "*",
     "hono": "^4.6.12",
     "zod": "^3.24.2"
   },

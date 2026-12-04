@@ -6,7 +6,7 @@ import {
   DeliveryPlatform,
   PACING_PROJECTION_FLAG_CODES,
 } from "@recommendation-generator/contracts";
-import { logError, logInfo } from "../../../common/log.js";
+import { logError, logInfo } from "@recommendation-generator/logging";
 import { loadManifest } from "../../reconciliation/manifest/services/run-manifest.js";
 import {
   executeManifestReconcile,

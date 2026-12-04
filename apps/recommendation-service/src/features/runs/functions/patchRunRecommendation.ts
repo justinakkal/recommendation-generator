@@ -12,6 +12,7 @@ import {
   validateRecommendationForRun,
 } from "../../validate/services/recommendation-policy.js";
 import type { StoredWeeklyRun } from "../../../common/store/run-store.js";
+import { logInfo, logWarn } from "@recommendation-generator/logging";
 
 export type PatchRunRecommendationResult =
   | { ok: true; run: StoredWeeklyRun }
@@ -49,6 +50,11 @@ export function patchRunRecommendation(
       existing.type === RecommendationType.blocked ||
       existing.type === RecommendationType.informational
     ) {
+      logWarn("review", "approve rejected", undefined, {
+        runId,
+        recommendationId,
+        type: existing.type,
+      });
       return {
         ok: false,
         status: 400,
@@ -68,6 +74,11 @@ export function patchRunRecommendation(
     };
     const policy = validateRecommendationForRun(env, runBefore, candidate);
     if (!policy.ok) {
+      logWarn("review", "edit rejected by policy", undefined, {
+        runId,
+        recommendationId,
+        errors: policy.errors.length,
+      });
       return {
         ok: false,
         status: 400,
@@ -91,6 +102,12 @@ export function patchRunRecommendation(
   if (!run) {
     return { ok: false, status: 404, message: "Run not found" };
   }
+  logInfo("review", `recommendation ${body.action}`, {
+    runId,
+    recommendationId,
+    status: next.status,
+    type: next.type,
+  });
   return { ok: true, run };
 }
 

@@ -3,6 +3,7 @@ import { resolveExtractMode } from '../../common/services/bedrockConfig.js';
 import { extractEmailIntent } from './services/extractEmailIntent.js';
 import { ReplayFixtureNotFoundError } from './services/replayEmailExtract.js';
 import { Hono } from 'hono';
+import { logInfo, logWarn } from '@recommendation-generator/logging';
 
 export const extractEmailRoute = new Hono();
 
@@ -24,11 +25,19 @@ extractEmailRoute.post('/extract/email', async (c) => {
 
   const mode = resolveExtractMode();
 
+  const messageId = parsed.data.messageId;
+
   try {
     const result = await extractEmailIntent(parsed.data, { mode });
+    logInfo('extract', 'ok', {
+      mode,
+      messageId,
+      intentType: result.candidate.intentType,
+    });
     return c.json(result);
   } catch (err) {
     if (err instanceof ReplayFixtureNotFoundError) {
+      logWarn('extract', 'replay fixture missing', err, { mode, messageId });
       return c.json(
         {
           error: err.message,

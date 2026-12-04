@@ -6,11 +6,12 @@ import { createHealthRoutes } from "./features/health/healthController.js";
 import { createCampaignRoutes } from "./features/campaigns/campaignsController.js";
 import { createRunRoutes } from "./features/runs/runsController.js";
 import { createValidateRoutes } from "./features/validate/validateController.js";
-import { logError } from "./common/log.js";
+import { logError, requestLogMiddleware } from "@recommendation-generator/logging";
 
 export function createApp(env: ServiceEnv): Hono {
   const app = new Hono();
 
+  app.use("*", requestLogMiddleware());
   app.use("*", cors());
   app.use("*", async (c, next) => {
     c.set("serviceEnv", env);

@@ -74,6 +74,7 @@ apps/agent-gateway/          `common/` + `features/emailExtract/` + `prompts/` (
 apps/recommendation-service/ `common/` + `features/*` (HTTP + domain services)
 apps/web/                    `common/` + `features/campaigns|runs/` pages & components
 packages/contracts/          Shared Zod types
+packages/logging/            Shared stdout logging + Hono request middleware
 manifests/                   Week manifests (HPO Nov 22 is complete)
 data/seed/                   Fictional warehouse + vendor files
 ```

@@ -15,6 +15,7 @@ import {
   markRecommendationsExecuted,
 } from "../../run-engine/apply/services/apply-approved.js";
 import { validateRecommendationForRun } from "../../validate/services/recommendation-policy.js";
+import { logInfo, logWarn } from "@recommendation-generator/logging";
 
 export type ApplyApprovedRunResult =
   | {
@@ -78,6 +79,10 @@ export function applyApprovedRun(
     });
 
   if (policyErrors.length > 0) {
+    logWarn("apply", "apply blocked by policy", undefined, {
+      runId,
+      errors: policyErrors.length,
+    });
     return {
       ok: false,
       status: 400,
@@ -129,6 +134,13 @@ export function applyApprovedRun(
     status: WeeklyRunStatus.applied,
     recommendations: nextRecs,
     ledger: result.ledger,
+  });
+
+  logInfo("apply", "run applied", {
+    runId,
+    campaignCode: run.campaignCode,
+    moves: appliedIds.size,
+    auditEvents: result.auditEvents.length,
   });
 
   return {

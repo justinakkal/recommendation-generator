@@ -8,7 +8,7 @@ import {
   WeeklyRunStatus,
   type EmailIntentCandidate,
 } from "@recommendation-generator/contracts";
-import { logWarn } from "../../../common/log.js";
+import { logInfo, logWarn } from "@recommendation-generator/logging";
 import {
   CampaignRepository,
   EmailIngestor,
@@ -120,6 +120,8 @@ export async function createWeeklyRun(
     );
   }
 
+  logInfo("orchestrator", "run started", { campaignCode, asOfDate });
+
   const reconcile = executeManifestReconcile(manifest);
   const warehouse = new WarehouseSqlite(manifest.warehouseDb);
   const repo = new CampaignRepository(warehouse);
@@ -141,12 +143,16 @@ export async function createWeeklyRun(
         emailIntents.push(
           toIntentCandidate(email, extracted.candidate, extracted.availability),
         );
+        logInfo("orchestrator", "email extracted", {
+          emailId: email.id,
+          intentType: extracted.candidate.intentType,
+        });
       } catch (err) {
-        const detail = err instanceof Error ? err.message : String(err);
         logWarn(
           "orchestrator",
-          `email extract failed id=${email.id} subject="${email.subject}"`,
-          detail,
+          "email extract failed",
+          err,
+          { emailId: email.id },
         );
         runFlags.push({
           code: RunFlagCode.EMAIL_EXTRACT_FAILED,
@@ -200,5 +206,12 @@ export async function createWeeklyRun(
   };
 
   getServiceRunStore(env.runStoreDir).saveRun(run);
+  logInfo("orchestrator", "run saved", {
+    runId: run.runId,
+    campaignCode,
+    recommendations: recommendations.length,
+    emailIntents: emailIntents.length,
+    runFlags: run.runFlags?.length ?? 0,
+  });
   return run;
 }

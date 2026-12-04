@@ -6,6 +6,7 @@ import {
   MissingManifestError,
 } from "../../runs/services/orchestrator.js";
 import { resolveCampaignAccess } from "./am-access.js";
+import { logInfo, logWarn } from "@recommendation-generator/logging";
 
 export type CreateCampaignRunResult =
   | {
@@ -32,13 +33,26 @@ export async function createCampaignRun(
   const access = resolveCampaignAccess(env, amEmail, campaignCode);
   if (!access.allowed) {
     if (access.reason === "not_found") {
+      logWarn("runs", "create run denied", undefined, {
+        campaignCode,
+        status: 404,
+      });
       return { ok: false, status: 404, message: "Campaign not found" };
     }
+    logWarn("runs", "create run forbidden", undefined, {
+      campaignCode,
+      status: 403,
+    });
     return { ok: false, status: 403, message: "Forbidden" };
   }
 
   try {
     const run = await createWeeklyRun(env, campaignCode, asOfDate);
+    logInfo("runs", "create run ok", {
+      runId: run.runId,
+      campaignCode,
+      asOfDate,
+    });
     return {
       ok: true,
       run: {
@@ -50,9 +64,19 @@ export async function createCampaignRun(
     };
   } catch (err) {
     if (err instanceof MissingManifestError || err instanceof MissingInputsError) {
+      logWarn("runs", "create run rejected", err, {
+        campaignCode,
+        asOfDate,
+        status: 400,
+      });
       return { ok: false, status: 400, message: err.message };
     }
     const message = err instanceof Error ? err.message : "Run failed";
+    logWarn("runs", "create run failed", err, {
+      campaignCode,
+      asOfDate,
+      status: 500,
+    });
     return { ok: false, status: 500, message };
   }
 }

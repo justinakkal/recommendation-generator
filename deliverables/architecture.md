@@ -38,6 +38,8 @@ I don't trust the model with numbers, authority or IO terms. Everything it retur
 | Numbers drift from source | `npm run verify` fails |
 | Two people editing one run | Last write wins (JSON store, one user assumed) |
 
+**Ops:** `packages/logging` (`@recommendation-generator/logging`) — shared by every backend service. Scoped prefixes (`orchestrator`, `extract`, `apply`, `http`), key business events, and HTTP access lines (health omitted). New microservices import the same package.
+
 ## Who sees and approves what
 
 You only see, run and apply campaigns where you're on `account_team` (identity is an `X-AM-Email` header here, SSO groups in prod). Client approval follows the signed IO's Authorized Contacts; the IO wins when the warehouse disagrees.

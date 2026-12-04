@@ -17,6 +17,7 @@
   "dependencies": {
     "@hono/node-server": "^1.13.7",
     "@recommendation-generator/contracts": "*",
+    "@recommendation-generator/logging": "*",
     "better-sqlite3": "^11.7.0",
     "csv-parse": "^5.6.0",
     "config": "4.4.0",
